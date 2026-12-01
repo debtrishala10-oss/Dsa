@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urgent First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <span class="brand">Urgent first</span>
+    <button class="round" id="theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <section class="win main" aria-live="polite">
+      <p class="lbl">Up next</p>
+      <h1 class="next" id="next"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="finish">
+        <button class="btn" id="done">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+          Finish task
+        </button>
+      </div>
+    </section>
+
+    <section class="win side">
+      <div class="head">
+        <h2 id="title2">Queue</h2>
+        <div class="tabs" role="tablist" aria-label="View">
+          <button role="tab" id="tq" aria-selected="true">Queue</button>
+          <button role="tab" id="th" aria-selected="false">Heap</button>
+        </div>
+      </div>
+      <div id="paneQ">
+        <p class="sub" id="count"></p>
+        <ul id="list"></ul>
+      </div>
+      <div id="paneH" hidden>
+        <p class="sub">Tasks are stored as a tree. A parent is never less urgent than its children, so the top is always next.</p>
+        <svg id="tree" role="img" aria-label="Binary heap diagram of queued tasks"></svg>
+      </div>
+    </section>
+  </div>
+</main>
+
+<form class="orn" id="form" autocomplete="off">
+  <label for="title" hidden>Task name</label>
+  <input class="field" id="title" maxlength="80" placeholder="Add a task" required>
+  <div class="seg" role="radiogroup" aria-label="Priority">
+    <input type="radio" name="p" id="r1" value="1"><label class="k1" for="r1">Urgent</label>
+    <input type="radio" name="p" id="r2" value="2"><label class="k2" for="r2">High</label>
+    <input type="radio" name="p" id="r3" value="3" checked><label class="k3" for="r3">Medium</label>
+    <input type="radio" name="p" id="r4" value="4"><label class="k4" for="r4">Low</label>
+  </div>
+  <button class="add" type="submit" aria-label="Add task">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M11 4v14M4 11h14"/></svg>
+  </button>
+</form>
+
+<script src="script.js"></script>
+</body>
+</html>
